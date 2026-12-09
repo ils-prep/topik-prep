@@ -1,39 +1,39 @@
 
 /* ==========================================================================
-   DESIGN SYSTEM & GLOBAL VARIABLES — KOREAN STYLE (ILS PRESETS 2026)
-   Палитра: обансэк (오방색) — традиционные корейские цвета + бумага ханджи
+   DESIGN SYSTEM & GLOBAL VARIABLES — KOREAN SCENE + iOS GLASS (ILS 2026)
+   Файлы должны лежать в одной папке: style.css + bg-korea.svg
    ========================================================================== */
 :root {
-  /* Фон: тёплая бумага ханджи (한지) */
-  --bg-main: #f7f2e9;
-  --bg-soft: #efe8da;
-  --bg-card: rgba(255, 252, 245, 0.85);
-  --border: rgba(26, 26, 26, 0.12);
-  --border-hover: rgba(205, 46, 58, 0.55);
- 
-  /* Цвета бренда: красный и синий из тхегык (태극) */
-  --primary: #cd2e3a;
-  --primary-hover: #b3222e;
-  --primary-glow: rgba(205, 46, 58, 0.28);
-  --cyan: #0047a0;
-  --gold: #e0a526;
-  --sakura: #f6c9d0;
-  --jade: #3f8f7b;
- 
-  /* Текст и статусы */
-  --text-main: #1a1a1a;
-  --text-muted: #6f6a60;
-  --accent-green: #3f8f7b;
-  --accent-red: #cd2e3a;
- 
-  /* Скругления и анимация */
+  --bg-main: #140f38;
+  --bg-card: rgba(255, 255, 255, 0.10);
+  --border: rgba(255, 255, 255, 0.22);
+  --border-hover: rgba(255, 255, 255, 0.5);
+
+  --primary: #ff6b8b;
+  --primary-hover: #ff4f77;
+  --primary-glow: rgba(255, 107, 139, 0.35);
+  --cyan: #7fd1ff;
+  --gold: #ffd28a;
+
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.72);
+  --accent-green: #7ee2b8;
+  --accent-red: #ff7a8a;
+
   --radius-lg: 28px;
-  --radius-md: 18px;
-  --radius-sm: 12px;
-  --transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --radius-md: 20px;
+  --radius-sm: 999px; /* «таблетка» как на iPhone */
+  --transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   --transition-soft: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Общий рецепт «жидкого стекла» */
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 30px rgba(10, 5, 30, 0.35);
 }
- 
+
 /* Base Reset */
 * {
   box-sizing: border-box;
@@ -43,61 +43,87 @@
     BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
- 
+
 body {
   background-color: var(--bg-main);
-  /* Мягкий узор в духе традиционных корейских орнаментов */
-  background-image:
-    radial-gradient(circle at 12% 18%, rgba(246, 201, 208, 0.45) 0, transparent 38%),
-    radial-gradient(circle at 88% 8%, rgba(0, 71, 160, 0.08) 0, transparent 34%),
-    radial-gradient(circle at 80% 90%, rgba(224, 165, 38, 0.12) 0, transparent 40%),
-    repeating-linear-gradient(45deg, rgba(26, 26, 26, 0.012) 0 2px, transparent 2px 14px);
   color: var(--text-main);
   min-height: 100vh;
   line-height: 1.6;
   overflow-x: hidden;
 }
- 
+
+/* ==========================================================================
+   ФОН: КОРЕЯ (Сеульская башня, ханоки, сосны, горы, сакура)
+   ========================================================================== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(10, 5, 30, 0.25) 0%, rgba(10, 5, 30, 0) 40%, rgba(10, 5, 30, 0.35) 100%),
+    url('bg-korea.svg') center bottom / cover no-repeat;
+  animation: bg-breathe 24s ease-in-out infinite alternate;
+}
+
+@keyframes bg-breathe {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+/* Падающие лепестки сакуры */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -20% 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 5px 3px at 10% 10%, #ffc2d4 60%, transparent 62%),
+    radial-gradient(ellipse 6px 4px at 30% 40%, #ffd6e2 60%, transparent 62%),
+    radial-gradient(ellipse 4px 3px at 50% 20%, #ffb3c9 60%, transparent 62%),
+    radial-gradient(ellipse 6px 4px at 70% 60%, #ffc2d4 60%, transparent 62%),
+    radial-gradient(ellipse 5px 3px at 85% 30%, #ffd6e2 60%, transparent 62%),
+    radial-gradient(ellipse 4px 3px at 20% 80%, #ffb3c9 60%, transparent 62%),
+    radial-gradient(ellipse 5px 4px at 62% 90%, #ffc2d4 60%, transparent 62%);
+  background-size: 420px 520px;
+  opacity: 0.85;
+  animation: sakura-fall 16s linear infinite;
+}
+
+@keyframes sakura-fall {
+  from { background-position: 0 0; }
+  to   { background-position: -160px 520px; }
+}
+
 .container {
   max-width: 1050px;
   margin: 0 auto;
   padding: 0 20px;
   width: 100%;
 }
- 
+
 /* ==========================================================================
-   NAVIGATION BAR (HEADER)
+   NAVIGATION BAR (HEADER) — стеклянная панель
    ========================================================================== */
 .site-header, .test-header {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  background: rgba(247, 242, 233, 0.85);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  background: rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid var(--border);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05);
   position: sticky;
   top: 0;
   z-index: 100;
 }
- 
-/* Тонкая «данчхон»-полоса под шапкой */
-.site-header::after, .test-header::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: -1px;
-  height: 3px;
-  background: linear-gradient(90deg,
-    var(--cyan) 0 20%, var(--primary) 20% 40%, var(--gold) 40% 60%,
-    var(--jade) 60% 80%, var(--text-main) 80% 100%);
-  opacity: 0.85;
-}
- 
+
 .header-inner, .test-header-inner {
   height: 75px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
- 
-/* Logos & Brands */
+
 .logo {
   display: flex;
   align-items: center;
@@ -105,30 +131,29 @@ body {
   text-decoration: none;
   font-weight: 800;
   font-size: 1.25rem;
-  color: var(--text-main);
+  color: #fff;
   letter-spacing: -0.5px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
- 
+
 .logo-kor {
-  background: var(--primary);
+  background: rgba(255, 107, 139, 0.45);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   color: #fff;
   font-weight: 900;
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
   font-size: 0.85rem;
-  box-shadow: 0 4px 14px var(--primary-glow);
-  /* Эффект печати (도장) */
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  outline: 2px solid var(--primary);
-  outline-offset: 1px;
-  transform: rotate(-3deg);
+  box-shadow: var(--glass-shadow);
   transition: var(--transition);
 }
- 
+
 .logo:hover .logo-kor {
-  transform: rotate(3deg) scale(1.08);
+  transform: scale(1.1) rotate(-3deg);
 }
- 
+
 .nav a {
   position: relative;
   color: var(--text-muted);
@@ -138,30 +163,29 @@ body {
   padding: 6px 2px;
   transition: var(--transition-soft);
 }
- 
-/* Подчёркивание, нарисованное кистью */
+
 .nav a::after {
   content: '';
   position: absolute;
   left: 0; bottom: 0;
-  width: 100%; height: 3px;
-  border-radius: 3px;
-  background: var(--primary);
+  width: 100%; height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
- 
+
 .nav a:hover, .nav a.active {
-  color: var(--text-main);
+  color: #fff;
 }
- 
+
 .nav a:hover::after, .nav a.active::after {
   transform: scaleX(1);
 }
- 
+
 /* ==========================================================================
-   ANIMATED PREMIUM BUTTONS
+   BUTTONS — прозрачное стекло как на iPhone (iOS «Liquid Glass»)
    ========================================================================== */
 .btn {
   position: relative;
@@ -171,122 +195,136 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 28px;
+  padding: 13px 30px;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.2px;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  border: none;
   text-decoration: none;
+
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: var(--glass-shadow);
+
   transition: var(--transition);
   -webkit-tap-highlight-color: transparent;
 }
- 
-/* Блик, пробегающий по кнопке */
+
+/* Глянцевый блик сверху (как на стекле) */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 6%;
+  width: 88%; height: 52%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0));
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Скользящий отсвет при наведении */
 .btn::before {
   content: '';
   position: absolute;
-  top: 0; left: -80%;
-  width: 55%; height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  top: 0; left: -90%;
+  width: 60%; height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.5), transparent);
   transform: skewX(-20deg);
   z-index: -1;
-  transition: none;
+  pointer-events: none;
 }
- 
+
 .btn:hover:not(:disabled)::before {
-  animation: btn-shine 0.8s ease forwards;
+  animation: glass-sweep 0.9s ease forwards;
 }
- 
-@keyframes btn-shine {
-  from { left: -80%; }
-  to   { left: 140%; }
+
+@keyframes glass-sweep {
+  from { left: -90%; }
+  to   { left: 150%; }
 }
- 
+
 .btn:hover:not(:disabled) {
-  transform: translateY(-3px) scale(1.03);
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 16px 36px rgba(10, 5, 30, 0.45);
 }
- 
+
+/* Нажатие — «вдавливание» как в iOS */
 .btn:active:not(:disabled) {
-  transform: translateY(1px) scale(0.96);
-  transition-duration: 0.1s;
+  transform: scale(0.94);
+  transition-duration: 0.12s;
+  background: rgba(255, 255, 255, 0.3);
 }
- 
+
 .btn:focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 2px solid rgba(255, 255, 255, 0.85);
   outline-offset: 3px;
 }
- 
-/* --- Primary: красная кнопка с пульсирующим свечением --- */
+
+/* Primary — розовое тонированное стекло с мягким дыханием */
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), #e5495a);
-  color: #fff;
-  box-shadow: 0 6px 18px var(--primary-glow);
-  animation: btn-pulse 2.8s ease-in-out infinite;
+  background: rgba(255, 107, 139, 0.38);
+  border-color: rgba(255, 190, 205, 0.6);
+  animation: glass-breathe 3s ease-in-out infinite;
 }
- 
+
 .btn-primary:hover:not(:disabled) {
-  box-shadow: 0 10px 28px rgba(205, 46, 58, 0.45);
+  background: rgba(255, 107, 139, 0.55);
+  border-color: rgba(255, 210, 220, 0.85);
   animation-play-state: paused;
 }
- 
-@keyframes btn-pulse {
-  0%, 100% { box-shadow: 0 6px 18px var(--primary-glow), 0 0 0 0 rgba(205, 46, 58, 0.35); }
-  50%      { box-shadow: 0 6px 18px var(--primary-glow), 0 0 0 10px rgba(205, 46, 58, 0); }
+
+@keyframes glass-breathe {
+  0%, 100% { box-shadow: var(--glass-shadow), 0 0 0 0 rgba(255, 107, 139, 0.4); }
+  50%      { box-shadow: var(--glass-shadow), 0 0 0 12px rgba(255, 107, 139, 0); }
 }
- 
-/* --- Secondary: «чернильная» заливка слева направо --- */
+
+/* Secondary — чистое прозрачное стекло */
 .btn-secondary {
-  background: transparent;
-  border: 2px solid var(--cyan);
-  color: var(--cyan);
-  z-index: 0;
+  background: rgba(255, 255, 255, 0.12);
 }
- 
-.btn-secondary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--cyan);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: -1;
-}
- 
-.btn-secondary:hover:not(:disabled) {
-  color: #fff;
-  border-color: var(--cyan);
-  box-shadow: 0 8px 22px rgba(0, 71, 160, 0.3);
-}
- 
-.btn-secondary:hover:not(:disabled)::after {
-  transform: scaleX(1);
-}
- 
-/* --- Ghost: мягкая подсветка и стрелка-сдвиг --- */
+
+/* Ghost — почти невидимое стекло, проявляется при наведении */
 .btn-ghost {
   background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   color: var(--text-muted);
-  border: 2px solid transparent;
 }
- 
+
+.btn-ghost::after { opacity: 0; }
+
 .btn-ghost:hover:not(:disabled) {
-  color: var(--primary);
-  background: rgba(246, 201, 208, 0.45);
-  border-color: rgba(205, 46, 58, 0.2);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: var(--glass-shadow);
 }
- 
+
+.btn-ghost:hover:not(:disabled)::after { opacity: 1; }
+
 .btn:disabled {
-  opacity: 0.35;
+  opacity: 0.4;
   cursor: not-allowed;
   transform: none !important;
-  box-shadow: none !important;
   animation: none !important;
-  filter: grayscale(0.4);
+  box-shadow: none !important;
 }
- 
+
 /* ==========================================================================
    SIMULATOR LAYOUT ENGINE (test.html)
    ========================================================================== */
@@ -295,91 +333,97 @@ body {
   align-items: center;
   gap: 15px;
 }
- 
+
 .test-level {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.95rem;
-  color: var(--text-main);
+  color: #fff;
 }
- 
+
 .test-progress {
   font-size: 0.85rem;
-  color: var(--text-muted);
-  background: var(--bg-card);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   padding: 4px 12px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
- 
-/* Линейка общего прогресса */
+
 .progress-bar {
   position: absolute;
   bottom: 0; left: 0; width: 100%;
   height: 4px;
-  background: rgba(26, 26, 26, 0.06);
+  background: rgba(255, 255, 255, 0.12);
 }
- 
+
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--cyan), var(--primary), var(--gold));
+  background: linear-gradient(90deg, var(--primary), var(--gold), var(--cyan));
   background-size: 200% 100%;
   animation: progress-flow 3s linear infinite;
   border-radius: 0 4px 4px 0;
+  box-shadow: 0 0 12px var(--primary-glow);
   transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
- 
+
 @keyframes progress-flow {
   from { background-position: 0% 0; }
   to   { background-position: 200% 0; }
 }
- 
-/* Таймер в стиле печати */
+
 .timer {
-  background: rgba(205, 46, 58, 0.08);
-  border: 2px solid rgba(205, 46, 58, 0.35);
-  color: var(--primary);
-  padding: 6px 14px;
-  border-radius: 10px;
-  font-weight: 800;
+  background: rgba(255, 107, 139, 0.25);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 190, 205, 0.55);
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.5px;
+  box-shadow: var(--glass-shadow);
 }
- 
+
 /* ==========================================================================
-   RESPONSIVE MEDIA QUERIES (Адаптация под MacBook и iPhone)
+   RESPONSIVE MEDIA QUERIES (MacBook и iPhone)
    ========================================================================== */
 @media (max-width: 768px) {
   .header-inner, .test-header-inner {
     padding: 0 5px;
   }
- 
+
   .test-meta {
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
   }
- 
+
   .timer {
     padding: 4px 10px;
     font-size: 0.85rem;
   }
- 
+
   .hero {
     padding: 24px !important;
     margin-top: 20px !important;
   }
- 
+
   .hero h1 {
     font-size: 1.8rem !important;
   }
+
+  body::before {
+    background-position: 62% bottom;
+  }
 }
- 
-/* Уважение к настройкам «уменьшить движение» */
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
 }
- 
